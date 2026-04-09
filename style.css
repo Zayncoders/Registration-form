@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: poppins;
+    src: url(fonts/Poppins-Medium.ttf);
+}
+
+.body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e0f0ff;
+    font-family: poppins;
+    padding: 20px 20px 30px 20px;
+}
+
+.form-container {
+    width: 38rem;
+    padding: 20px 20px 40px 20px;
+    margin-top: 75px;
+    border-top: 5px solid blue;
+    box-shadow: 0 8px 20px rgba(36, 36, 36, 0.5);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.form-container::before {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 190%;
+    background: linear-gradient(to right, blue, red, purple);
+    top: -230px;
+    animation-name: circle;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    z-index: -1;
+
+}
+
+.form-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset: 6px;
+    border-radius: 5px;
+    background-color: aliceblue;
+    z-index: -1;
+}
+
+
+@keyframes circle {
+    form {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(180deg);
+    }
+}
+
+.form-container .content {
+    padding: 12px 20px;
+    text-align: center;
+}
+
+.form-content {
+    padding: 20px 15px;
+}
+
+.input input,
+label {
+    font-family: poppins;
+    font-size: 15px;
+    margin: 5px 0px;
+}
+
+.extra {
+    position: relative;
+}
+
+.extra label {
+    position: absolute;
+    top: 19px;
+    left: 12px;
+    transition: 0.3s all ease;
+    color: rgb(83, 83, 83);
+}
+
+.extra label i {
+    color: rgb(16, 56, 131);
+    font-size: 1.1rem;
+    position: relative;
+    top: 1px;
+}
+
+.extra input:focus~label i,
+.extra input:valid~label i {
+    color: white;
+    font-size: 0.9rem;
+    top: -1px;
+}
+
+.extra input:focus~label,
+.extra input:valid~label {
+    top: -3px;
+    background-color: rgb(0, 82, 82);
+    padding: 0px 5px;
+    color: rgb(255, 255, 255);
+    border-radius: 7px;
+}
+
+.input input {
+    width: 100%;
+    padding: 10px 10px;
+    border-radius: 5px;
+    border: 0;
+    box-shadow: 0px 0px 6px rgb(3, 79, 114);
+    outline: none;
+    cursor: pointer;
+    margin: 15px 0px;
+}
+
+.input input::placeholder {
+    color: rgba(0, 45, 66, 0.836);
+}
+
+.input-two {
+    padding: 15px 0px;
+}
+
+#option {
+    display: inline-block;
+    width: 100%;
+    padding: 10px 10px;
+    border-radius: 5px;
+    border: 0;
+    box-shadow: 0px 0px 6px rgb(3, 79, 114);
+    outline: none;
+    color: rgb(66, 66, 66);
+    font-family: poppins;
+    font-size: 14px;
+}
+
+#option:focus {
+    box-shadow: 0px 0px 10px rgb(97, 76, 79);
+}
+
+
+.checkbox {
+    padding: 15px 0px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.btn button {
+    width: 100%;
+    padding: 12px 0px;
+    border-radius: 5px;
+    border: 0;
+    outline: none;
+    color: #ffffff;
+    font-size: 17px;
+    background-color: blue;
+    box-shadow: 0px 0px 6px rgb(3, 79, 114);
+    transition: 0.5s all ease;
+}
+
+.btn button:hover {
+    background-color: green;
+    cursor: pointer;
+}
+
+.input input:focus {
+    box-shadow: 0px 0px 10px rgb(97, 76, 79);
+}
+
+
+@media only screen and (max-width:600px) {
+    .main {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1px;
+    }
+
+    .form-container {
+        margin-top: 40px;
+    }
+}
+
+@media only screen and (max-width:445px) {
+    .form-container .content h1 {
+        font-size: 28px;
+    }
+}
